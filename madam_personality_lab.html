@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Madam Personality Lab | Surprise 14</title>
+<style>
+:root{
+  --bg:#101d26;--panel:#192c37;--panel2:#203945;--cream:#fff4df;
+  --muted:#b7c9c9;--gold:#f2c879;--teal:#79c8bd;--coral:#f29b83;
+  --line:rgba(255,255,255,.12);--shadow:0 24px 70px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:
+ radial-gradient(circle at 12% 12%,rgba(121,200,189,.14),transparent 28%),
+ radial-gradient(circle at 88% 80%,rgba(242,200,121,.12),transparent 30%),var(--bg);
+ color:var(--cream);font-family:Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;padding:24px}
+button{font:inherit}
+.shell{width:min(760px,100%);position:relative}
+.topline{display:flex;justify-content:space-between;align-items:center;margin:0 2px 16px;color:var(--muted);font:600 11px/1.4 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.brand{color:var(--gold)}
+.card{background:linear-gradient(145deg,rgba(32,57,69,.97),rgba(22,40,50,.98));border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:var(--shadow);overflow:hidden;position:relative}
+.card:before{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(242,200,121,.12);border-radius:50%;right:-115px;top:-115px;pointer-events:none}
+.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+h1,h2,p{margin-top:0}
+h1{font-size:clamp(38px,8vw,66px);line-height:.99;letter-spacing:-2px;margin-bottom:18px}
+h1 span{color:var(--gold);font-style:italic}
+h2{font-size:clamp(25px,5vw,36px);line-height:1.15;margin-bottom:14px}
+.lead{font-size:18px;line-height:1.65;color:#d7e2dc;max-width:560px}
+.small{font:13px/1.7 Arial,sans-serif;color:var(--muted)}
+.hero-art{height:150px;display:flex;align-items:center;justify-content:center;margin:6px 0 20px;position:relative}
+.orbit{width:132px;height:132px;border:1px solid rgba(242,200,121,.55);border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 50px rgba(242,200,121,.08)}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(121,200,189,.35);border-radius:50%;inset:13px;transform:rotate(35deg) scaleX(1.5)}
+.orbit:after{transform:rotate(-35deg) scaleX(1.5)}
+.spark{font-size:55px;filter:drop-shadow(0 0 18px rgba(242,200,121,.35))}
+.float{position:absolute;font-size:22px;animation:float 3.5s ease-in-out infinite}
+.f1{left:22%;top:15px}.f2{right:22%;top:22px;animation-delay:.7s}.f3{right:27%;bottom:4px;animation-delay:1.2s}
+@keyframes float{50%{transform:translateY(-9px) rotate(8deg)}}
+.primary,.secondary{border:0;border-radius:999px;padding:15px 25px;cursor:pointer;transition:.2s;font:700 13px Arial,sans-serif;letter-spacing:.5px}
+.primary{background:var(--gold);color:#24323a;box-shadow:0 8px 24px rgba(242,200,121,.18)}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.secondary{background:transparent;border:1px solid var(--line);color:var(--cream)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.hidden{display:none!important}
+.progress-wrap{margin-bottom:26px}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;margin-bottom:9px}
+.track{height:5px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:9px;transition:width .35s}
+.question-no{color:var(--gold);font:700 12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;margin-bottom:13px}
+.question{font-size:clamp(25px,5vw,35px);line-height:1.2;margin-bottom:22px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{background:rgba(255,255,255,.045);border:1px solid var(--line);color:var(--cream);border-radius:16px;padding:17px 16px;text-align:left;cursor:pointer;min-height:76px;display:flex;gap:12px;align-items:center;transition:.2s;font:15px/1.4 Arial,sans-serif}
+.option:hover{background:rgba(121,200,189,.1);border-color:rgba(121,200,189,.55);transform:translateY(-2px)}
+.option.selected{background:rgba(242,200,121,.13);border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(242,200,121,.2)}
+.option .emoji{font-size:24px;flex:0 0 28px}
+.option .tick{margin-left:auto;color:var(--gold);opacity:0}
+.option.selected .tick{opacity:1}
+.bottom-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px}
+.note{font:12px/1.5 Arial,sans-serif;color:var(--muted)}
+.interlude{text-align:center;padding:22px 0}
+.interlude .big{font-size:54px;margin-bottom:15px}
+.interlude p{font-size:20px;line-height:1.6;color:#dce7df;max-width:520px;margin:0 auto}
+.result-icon{font-size:66px;margin:8px 0 12px}
+.result-title{font-size:clamp(34px,7vw,52px);color:var(--gold);margin-bottom:12px}
+.result-copy{font-size:18px;line-height:1.7;color:#dce7df}
+.message{background:rgba(121,200,189,.09);border:1px solid rgba(121,200,189,.25);padding:22px;border-radius:18px;margin-top:24px}
+.message .eyebrow{margin-bottom:9px}
+.message p{font-size:17px;line-height:1.7;margin:0;color:var(--cream)}
+.footer{text-align:center;margin-top:16px;color:rgba(215,226,220,.55);font:11px Arial,sans-serif;letter-spacing:1px}
+@media(max-width:560px){body{padding:14px}.card{border-radius:22px;padding:25px 20px}.options{grid-template-columns:1fr}.option{min-height:62px}.hero-art{height:130px}.bottom-row{align-items:flex-end}.topline{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topline"><span class="brand">Surprise No. 14</span><span>A little game made for Madam</span></div>
+
+  <main class="card" id="welcome">
+    <div class="eyebrow">Welcome to the personality lab</div>
+    <div class="hero-art">
+      <span class="float f1">✦</span><span class="float f2">☾</span><span class="float f3">✧</span>
+      <div class="orbit"><div class="spark">🧪</div></div>
+    </div>
+    <h1>The Madam<br><span>Personality Lab</span></h1>
+    <p class="lead">Eight little situations. A few unexpected choices. A result that is very, very Madam.</p>
+    <p class="small">No right answers here. Just choose what feels most like you. Expect a little teasing, a little sweetness and one message from your Chitti Thalli. ❤️</p>
+    <div class="actions"><button class="primary" onclick="startGame()">LET'S FIND OUT →</button></div>
+  </main>
+
+  <main class="card hidden" id="game">
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="roundLabel">Question 1 of 8</span><span id="percent">12%</span></div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <div class="question-no" id="qTag">Round 01 · Madam moments</div>
+    <h2 class="question" id="question"></h2>
+    <div class="options" id="options"></div>
+    <div class="bottom-row">
+      <span class="note" id="hint">Pick the answer that sounds most like you.</span>
+      <button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>CONTINUE →</button>
+    </div>
+  </main>
+
+  <main class="card hidden" id="interlude">
+    <div class="interlude">
+      <div class="big" id="interludeIcon">✨</div>
+      <div class="eyebrow">A tiny interruption from the lab</div>
+      <h2 id="interludeTitle">Lab observation</h2>
+      <p id="interludeText"></p>
+      <div class="actions" style="justify-content:center"><button class="primary" onclick="resumeGame()">OKAY, NEXT! →</button></div>
+    </div>
+  </main>
+
+  <main class="card hidden" id="result">
+    <div class="eyebrow">The lab has reached a conclusion</div>
+    <div class="result-icon" id="resultIcon">🌟</div>
+    <div class="eyebrow">Madam's official personality type</div>
+    <h2 class="result-title" id="resultTitle"></h2>
+    <p class="result-copy" id="resultCopy"></p>
+    <div class="message">
+      <div class="eyebrow">A note from your Chitti Thalli</div>
+      <p id="finalMessage"></p>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="restartGame()">PLAY AGAIN ↻</button>
+      <button class="secondary" onclick="showLoveNote()">ONE LAST THING ♥</button>
+    </div>
+    <p class="small hidden" id="extraNote" style="margin-top:20px">Whatever today's result says, remember this: you don't have to be cheerful, strong or perfect every day. You are loved on the loud days, the quiet days and every ordinary day in between. I'm always here to listen, laugh with you and remind you how special you are. — Your Chitti Thalli ❤️</p>
+  </main>
+  <div class="footer">MADE WITH LOVE · YOUR CHITTI THALLI ♥</div>
+</div>
+
+<script>
+const questions = [
+ {tag:"Round 01 · Madam moments",q:"Your alarm rings, but your blanket refuses to let you go. What happens?",opts:[
+  ["😴","Five more minutes, please!"],["🛏️","Negotiate with the blanket"],["🥱","Wake up and regret everything"],["🙈","The alarm and I are enemies"]]},
+ {tag:"Round 02 · The curious case",q:"Your favourite person says, “I have something to tell you.” What's your first reaction?",opts:[
+  ["📣","SPILL IT RIGHT NOW!"],["🥺","Wait, is everything okay?"],["🔍","I already have 20 guesses"],["🍪","First tell me you ate!"]]},
+ {tag:"Round 03 · Royal business",q:"You accidentally become the queen of a tiny kingdom. What's your first royal order?",opts:[
+  ["🍿","Mandatory snacks for everyone"],["🫶","Nobody is allowed to feel alone"],["🎉","Three holidays every week"],["👑","Everyone must listen to Madam"]]},
+ {tag:"Round 04 · The softer side",q:"Someone notices you're unusually quiet. What would you secretly appreciate?",opts:[
+  ["👂","Someone who simply listens"],["😂","Someone who makes me laugh"],["🫂","A warm hug without questions"],["💌","A reminder that I'm not alone"]]},
+ {tag:"Round 05 · Magical controls",q:"You find a magical remote that controls one thing. What do you press?",opts:[
+  ["⏸️","Pause all stressful moments"],["📸","Replay my happiest memories"],["⏭️","Skip awkward situations"],["☀️","Increase happiness to 100%"]]},
+ {tag:"Round 06 · Surprise department",q:"Your friends plan a surprise party. What role do you end up playing?",opts:[
+  ["🥳","The loudest guest"],["🥹","The emotional one"],["🍰","The food inspector"],["🕵️","The one who discovers it early"]]},
+ {tag:"Round 07 · A little heart check",q:"If your heart had a tiny message board, what would it display today?",opts:[
+  ["🌿","I deserve some peace"],["🤣","I need more laughter"],["🤍","I hope my people stay close"],["🌈","Everything will be okay, slowly"]]},
+ {tag:"Round 08 · The final little wish",q:"A little voice says someone has prepared one final gift for you. What do you hope it is?",opts:[
+  ["🌻","A lifetime supply of happiness"],["🎈","A million reasons to laugh"],["🫶","Someone who never stops caring"],["💗","A reminder of how loved I am"]]}
+];
+const interludes = {
+  2:{icon:"🧡",title:"Lab observation #1",text:"Early findings: Madam may be 40% curiosity, 35% drama and 100% impossible to ignore. The lab is still investigating. 😂"},
+  4:{icon:"🤍",title:"A small reminder",text:"A little reminder between rounds: you don't always have to explain what's on your mind. The right people will make room for your words, your silence and everything in between."},
+  6:{icon:"✨",title:"Important scientific discovery",text:"The lab has confirmed that your laugh is a very valuable resource. Please use it often. Side effects may include making everyone around you smile."}
+};
+let current=0,selected=null,answers=[],scores={sunshine:0,softie:0,drama:0,madness:0};
+const $=id=>document.getElementById(id);
+function show(id){["welcome","game","interlude","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function startGame(){current=0;answers=[];scores={sunshine:0,softie:0,drama:0,madness:0};show("game");renderQuestion()}
+function renderQuestion(){
+ selected=null;const q=questions[current];$("roundLabel").textContent=`Question ${current+1} of ${questions.length}`;$("percent").textContent=`${Math.round((current+1)/questions.length*100)}%`;$("fill").style.width=`${(current+1)/questions.length*100}%`;$("qTag").textContent=q.tag;$("question").textContent=q.q;$("hint").textContent="Pick the answer that sounds most like you.";$("nextBtn").disabled=true;$("nextBtn").textContent=current===questions.length-1?"REVEAL MY RESULT →":"CONTINUE →";
+ $("options").innerHTML="";
+ q.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML=`<span class="emoji">${o[0]}</span><span>${o[1]}</span><span class="tick">✓</span>`;b.onclick=()=>choose(i,b);$("options").appendChild(b)});
+}
+function choose(i,button){selected=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));button.classList.add("selected");$("nextBtn").disabled=false;$("hint").textContent="A very Madam answer. We approve. ✨"}
+function scoreAnswer(qIndex,choice){
+ const mapping=[
+  ["softie","drama","sunshine","madness"],
+  ["drama","softie","madness","sunshine"],
+  ["sunshine","softie","drama","madness"],
+  ["softie","sunshine","softie","softie"],
+  ["softie","softie","madness","sunshine"],
+  ["drama","softie","madness","madness"],
+  ["softie","sunshine","softie","sunshine"],
+  ["sunshine","drama","softie","softie"]
+ ];
+ scores[mapping[qIndex][choice]]++;
+}
+function nextQuestion(){
+ if(selected===null)return;answers.push(selected);scoreAnswer(current,selected);current++;
+ if(interludes[current]){const x=interludes[current];$("interludeIcon").textContent=x.icon;$("interludeTitle").textContent=x.title;$("interludeText").textContent=x.text;show("interlude");return}
+ if(current>=questions.length){finishGame();return}renderQuestion();
+}
+function resumeGame(){if(current>=questions.length)finishGame();else{show("game");renderQuestion()}}
+function finishGame(){
+ const order=Object.entries(scores).sort((a,b)=>b[1]-a[1]);let type=order[0][0];
+ const results={
+  sunshine:{icon:"☀️",title:"The Walking Sunshine",copy:"You bring warmth in your own way. Sometimes it's a laugh, sometimes a tiny act of kindness, sometimes simply being there. You make ordinary moments feel a little lighter. Keep that glow, Madam — but remember, even sunshine deserves a cloudy-day break."},
+  softie:{icon:"🥹",title:"The Secret Softie",copy:"Under all the jokes and little bits of drama is a heart that notices, remembers and cares. You may not always say everything out loud, but the little things mean a lot to you. Never think that being soft makes you less strong. It's one of your loveliest qualities."},
+  drama:{icon:"👑",title:"The Drama Queen",copy:"A grand entrance? Naturally. A full investigation over one tiny message? Obviously. You make life entertaining, and your reactions deserve their own background music. But beneath the dramatic expressions is someone who cares deeply. Never lose that wonderfully expressive spark."},
+  madness:{icon:"🤣",title:"The Beautifully Unpredictable",copy:"Nobody knows what you'll say next — possibly not even you. You are a delightful mix of unexpected ideas, funny reactions and spontaneous madness. Life would be far too quiet without your kind of energy. Stay wonderfully, unapologetically you."}
+ };
+ const r=results[type];$("resultIcon").textContent=r.icon;$("resultTitle").textContent=r.title;$("resultCopy").textContent=r.copy;
+ $("finalMessage").textContent="Madam, whatever this little game says, I hope you never forget how much you mean to me. You can come to me with your happiest news, your silliest stories, your worries or even complete silence. I'll make time to listen. You don't have to pretend to be okay with me. Keep laughing, keep being yourself, and remember that your Chitti Thalli is always cheering for you. I love you! ❤️";
+ $("extraNote").classList.add("hidden");show("result");
+}
+function showLoveNote(){$("extraNote").classList.toggle("hidden")}
+function restartGame(){startGame()}
+</script>
+</body>
+</html>
